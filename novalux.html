@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nova Lux Realty — Luxury Properties</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ─── Design Tokens ─── */
+  :root {
+    --navy:        #0B1832;
+    --navy-deep:   #07101F;
+    --navy-mid:    #132244;
+    --navy-light:  #1C3060;
+    --gold:        #C9A84C;
+    --gold-light:  #E8D5A3;
+    --gold-pale:   #F5EDD6;
+    --gold-dim:    #8A6D28;
+    --cream:       #FAF7F0;
+    --white:       #FFFFFF;
+    --text-main:   #1A1A2E;
+    --text-soft:   #5A6680;
+    --text-muted:  #8A95A8;
+    --border:      rgba(201,168,76,0.18);
+    --border-soft: rgba(201,168,76,0.08);
+    --card-bg:     #FFFFFF;
+    --shadow-card: 0 2px 24px rgba(11,24,50,0.09), 0 1px 4px rgba(11,24,50,0.06);
+    --shadow-hover: 0 12px 48px rgba(11,24,50,0.16), 0 4px 12px rgba(11,24,50,0.10);
+    --radius:      14px;
+    --radius-lg:   20px;
+    --transition:  all 0.28s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── Scrollbar ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+  /* ─── Utility ─── */
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+  .gold  { color: var(--gold); }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* ═══════════════════════════════════════
+     NAVBAR
+  ═══════════════════════════════════════ */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(7,16,31,0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px; padding: 0 32px;
+    max-width: 1400px; margin: 0 auto;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo img { height: 48px; width: 48px; object-fit: contain; border-radius: 6px; }
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .nav-logo-text span:first-child {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700;
+    color: var(--gold-light); letter-spacing: 0.06em;
+  }
+  .nav-logo-text span:last-child {
+    font-size: 9.5px; font-weight: 500; color: var(--gold-dim);
+    letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    color: rgba(232,213,163,0.7); font-size: 13px; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.05em;
+    transition: var(--transition);
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold) 0%, #A8832E 100%);
+    color: var(--navy-deep) !important;
+    padding: 9px 22px; border-radius: 8px;
+    font-weight: 600 !important; letter-spacing: 0.03em !important;
+    font-size: 12.5px !important;
+  }
+  .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--gold-light); border-radius: 2px; transition: var(--transition); }
+
+  /* ═══════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════ */
+  #hero {
+    position: relative; min-height: 100vh;
+    background: var(--navy-deep);
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1600&q=80');
+    background-size: cover; background-position: center;
+    opacity: 0.28;
+    transform: scale(1.04);
+    animation: slowZoom 18s ease-in-out infinite alternate;
+  }
+  @keyframes slowZoom { from { transform: scale(1.04); } to { transform: scale(1.12); } }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(165deg, rgba(7,16,31,0.82) 0%, rgba(11,24,50,0.60) 50%, rgba(7,16,31,0.88) 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1280px; margin: 0 auto; padding: 0 32px;
+    padding-top: 100px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 6px 16px; border-radius: 100px;
+    margin-bottom: 28px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold);
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 7vw, 88px);
+    font-weight: 600; line-height: 1.0; color: var(--white);
+    max-width: 760px; margin-bottom: 22px;
+    animation: fadeUp 0.7s 0.12s ease both;
+  }
+  .hero-title em { color: var(--gold-light); font-style: italic; }
+  .hero-subtitle {
+    font-size: 17px; color: rgba(232,213,163,0.65); max-width: 480px;
+    font-weight: 300; line-height: 1.65; margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.22s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 48px; margin-bottom: 52px;
+    animation: fadeUp 0.7s 0.30s ease both;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 2px; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700;
+    color: var(--gold-light); line-height: 1;
+  }
+  .stat-label { font-size: 11.5px; color: rgba(232,213,163,0.5); letter-spacing: 0.1em; font-weight: 500; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── Search Bar ─── */
+  .search-container {
+    background: rgba(255,255,255,0.97);
+    border: 1.5px solid rgba(201,168,76,0.35);
+    border-radius: var(--radius-lg);
+    padding: 8px 8px 8px 24px;
+    display: flex; align-items: center; gap: 0;
+    max-width: 820px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.28), 0 0 0 1px rgba(201,168,76,0.08);
+    animation: fadeUp 0.7s 0.38s ease both;
+    flex-wrap: wrap;
+  }
+  .search-field {
+    display: flex; flex-direction: column; flex: 1; min-width: 140px;
+    border-right: 1px solid rgba(11,24,50,0.10); padding: 8px 20px 8px 0;
+    cursor: pointer;
+  }
+  .search-field:last-of-type { border-right: none; }
+  .search-field label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--navy-mid); margin-bottom: 3px;
+  }
+  .search-field input, .search-field select {
+    border: none; outline: none; background: transparent;
+    font-size: 14px; color: var(--text-main); font-family: 'Inter', sans-serif;
+    font-weight: 500; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+    width: 100%;
+  }
+  .search-field input::placeholder { color: var(--text-muted); font-weight: 400; }
+  .search-btn {
+    background: linear-gradient(135deg, var(--gold) 0%, #9A6E18 100%);
+    color: var(--navy-deep); border: none; cursor: pointer;
+    padding: 16px 28px; border-radius: 12px;
+    font-weight: 700; font-size: 14px; font-family: 'Inter', sans-serif;
+    letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 8px;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .search-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.35); }
+  .search-btn svg { width: 16px; height: 16px; }
+
+  /* ═══════════════════════════════════════
+     SECTION STYLES
+  ═══════════════════════════════════════ */
+  .section { padding: 80px 0; }
+  .section-header { text-align: center; margin-bottom: 52px; }
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 48px); font-weight: 600;
+    color: var(--navy); line-height: 1.15;
+  }
+  .section-divider {
+    width: 48px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 16px auto 0;
+  }
+
+  /* ═══════════════════════════════════════
+     FILTER BAR
+  ═══════════════════════════════════════ */
+  #properties { background: var(--cream); }
+  .filter-bar {
+    background: var(--white);
+    border-bottom: 1px solid rgba(11,24,50,0.07);
+    padding: 0 32px;
+    position: sticky; top: 72px; z-index: 100;
+    box-shadow: 0 2px 12px rgba(11,24,50,0.06);
+  }
+  .filter-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; gap: 10px; overflow-x: auto;
+    padding: 16px 0; scrollbar-width: none;
+  }
+  .filter-inner::-webkit-scrollbar { display: none; }
+  .filter-pill {
+    flex-shrink: 0;
+    display: flex; align-items: center; gap: 7px;
+    padding: 8px 16px; border-radius: 100px;
+    border: 1.5px solid rgba(11,24,50,0.12);
+    background: var(--white); cursor: pointer;
+    font-size: 13px; font-weight: 500; color: var(--text-main);
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .filter-pill:hover { border-color: var(--gold); color: var(--gold-dim); }
+  .filter-pill.active {
+    background: var(--navy); border-color: var(--navy); color: var(--gold-light);
+  }
+  .filter-pill svg { width: 14px; height: 14px; }
+  .filter-select-group {
+    display: flex; align-items: center; gap: 10px; margin-left: auto; flex-shrink: 0;
+  }
+  .filter-select {
+    padding: 8px 14px; border-radius: 8px;
+    border: 1.5px solid rgba(11,24,50,0.12);
+    background: var(--white); font-size: 13px; font-weight: 500;
+    color: var(--text-main); font-family: 'Inter', sans-serif; cursor: pointer;
+    outline: none; transition: var(--transition);
+    -webkit-appearance: none; appearance: none;
+    padding-right: 28px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%235A6680'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 8px center; background-size: 14px;
+  }
+  .filter-select:focus { border-color: var(--gold); }
+  .results-count {
+    font-size: 13px; color: var(--text-muted); flex-shrink: 0;
+  }
+  .results-count strong { color: var(--text-main); }
+
+  /* ═══════════════════════════════════════
+     PROPERTY GRID
+  ═══════════════════════════════════════ */
+  .prop-grid {
+    max-width: 1280px; margin: 0 auto; padding: 40px 24px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 28px;
+  }
+
+  /* ─── Property Card ─── */
+  .prop-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+    cursor: pointer;
+    border: 1px solid rgba(11,24,50,0.06);
+    position: relative;
+  }
+  .prop-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(201,168,76,0.2);
+  }
+  .card-img-wrap { position: relative; overflow: hidden; height: 240px; }
+  .card-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+  .prop-card:hover .card-img-wrap img { transform: scale(1.06); }
+  .card-badge {
+    position: absolute; top: 14px; left: 14px;
+    padding: 5px 12px; border-radius: 100px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .badge-sale { background: var(--gold); color: var(--navy-deep); }
+  .badge-rent { background: var(--navy); color: var(--gold-light); border: 1px solid var(--gold-dim); }
+  .badge-new  { background: #1E8C45; color: #fff; }
+  .card-wishlist {
+    position: absolute; top: 14px; right: 14px;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(255,255,255,0.88); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    border: none; cursor: pointer; transition: var(--transition);
+  }
+  .card-wishlist:hover { background: var(--white); transform: scale(1.12); }
+  .card-wishlist svg { width: 16px; height: 16px; color: #C0392B; fill: none; stroke: currentColor; stroke-width: 2; transition: var(--transition); }
+  .card-wishlist.liked svg { fill: #C0392B; }
+  .card-body { padding: 20px 22px 22px; }
+  .card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 700; color: var(--gold-dim);
+    margin-bottom: 6px; line-height: 1;
+  }
+  .card-price span { font-size: 14px; font-weight: 400; color: var(--text-muted); font-family: 'Inter', sans-serif; }
+  .card-title {
+    font-size: 16px; font-weight: 600; color: var(--text-main);
+    margin-bottom: 6px; line-height: 1.35;
+  }
+  .card-location {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 13px; color: var(--text-soft); margin-bottom: 16px;
+  }
+  .card-location svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .card-divider { height: 1px; background: rgba(11,24,50,0.06); margin-bottom: 16px; }
+  .card-specs {
+    display: flex; gap: 20px;
+  }
+  .spec-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12.5px; color: var(--text-soft); font-weight: 500;
+  }
+  .spec-item svg { width: 15px; height: 15px; color: var(--text-muted); }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 22px;
+    border-top: 1px solid rgba(11,24,50,0.05);
+    background: rgba(11,24,50,0.015);
+  }
+  .agent-info { display: flex; align-items: center; gap: 9px; }
+  .agent-avatar {
+    width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
+    border: 1.5px solid var(--border);
+  }
+  .agent-name { font-size: 12px; color: var(--text-soft); font-weight: 500; }
+  .card-type-tag {
+    font-size: 11.5px; color: var(--text-muted);
+    background: rgba(11,24,50,0.05);
+    padding: 3px 10px; border-radius: 100px; font-weight: 500;
+  }
+
+  /* ─── No results ─── */
+  .no-results {
+    grid-column: 1/-1; text-align: center; padding: 80px 20px;
+    color: var(--text-muted);
+  }
+  .no-results svg { width: 56px; height: 56px; margin-bottom: 16px; opacity: 0.4; }
+  .no-results h3 { font-size: 18px; color: var(--text-soft); margin-bottom: 8px; }
+
+  /* ═══════════════════════════════════════
+     MODAL
+  ═══════════════════════════════════════ */
+  #modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: rgba(7,16,31,0.78); backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    overflow-y: auto;
+    animation: fadeIn 0.22s ease;
+  }
+  #modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal-box {
+    background: var(--white); border-radius: var(--radius-lg);
+    max-width: 960px; width: 100%;
+    overflow: hidden;
+    animation: slideUp 0.3s cubic-bezier(0.4,0,0.2,1) both;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+  }
+  @keyframes slideUp { from { transform: translateY(28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px; z-index: 10;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.9); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: var(--transition);
+  }
+  .modal-close:hover { background: var(--white); transform: scale(1.1); }
+  .modal-close svg { width: 18px; height: 18px; }
+  .modal-gallery { position: relative; height: 360px; overflow: hidden; }
+  .modal-gallery img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-gallery-nav {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px;
+  }
+  .gal-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); border: none; cursor: pointer; transition: var(--transition); }
+  .gal-dot.active { background: var(--gold); width: 24px; border-radius: 4px; }
+  .modal-badge-row {
+    position: absolute; bottom: 16px; left: 16px;
+    display: flex; gap: 8px;
+  }
+  .modal-content { padding: 32px 36px 36px; }
+  .modal-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 20px; gap: 20px;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 700; color: var(--navy);
+    line-height: 1.2; flex: 1;
+  }
+  .modal-price-block { text-align: right; }
+  .modal-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px; font-weight: 700; color: var(--gold-dim);
+    line-height: 1;
+  }
+  .modal-price-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .modal-location {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 14px; color: var(--text-soft); margin-bottom: 24px;
+  }
+  .modal-location svg { width: 16px; height: 16px; color: var(--gold); }
+  .modal-specs {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: rgba(11,24,50,0.06);
+    border-radius: 12px; overflow: hidden; margin-bottom: 28px;
+  }
+  .modal-spec {
+    background: var(--cream); padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center;
+  }
+  .modal-spec svg { width: 20px; height: 20px; color: var(--gold); }
+  .modal-spec strong { font-size: 17px; color: var(--navy); font-weight: 700; font-family: 'Cormorant Garamond', serif; }
+  .modal-spec small { font-size: 11px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.05em; }
+  .modal-desc { font-size: 15px; color: var(--text-soft); line-height: 1.75; margin-bottom: 28px; }
+  .modal-features { margin-bottom: 28px; }
+  .modal-features h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600;
+    color: var(--navy); margin-bottom: 14px;
+  }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  }
+  .feature-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text-soft); font-weight: 500;
+  }
+  .feature-item::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+  .modal-actions {
+    display: flex; gap: 14px; margin-top: 8px;
+  }
+  .btn-primary {
+    flex: 1; background: linear-gradient(135deg, var(--gold) 0%, #9A6E18 100%);
+    color: var(--navy-deep); border: none; cursor: pointer;
+    padding: 15px 28px; border-radius: 10px;
+    font-weight: 700; font-size: 14px; font-family: 'Inter', sans-serif;
+    letter-spacing: 0.04em; transition: var(--transition);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(201,168,76,0.3); }
+  .btn-secondary {
+    padding: 15px 28px; border-radius: 10px;
+    border: 1.5px solid rgba(11,24,50,0.14); background: transparent;
+    color: var(--navy); font-weight: 600; font-size: 14px; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: var(--transition);
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold-dim); }
+  .btn-icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    border: 1.5px solid rgba(11,24,50,0.14); background: transparent;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: var(--transition);
+  }
+  .btn-icon:hover { border-color: var(--gold); }
+  .btn-icon svg { width: 18px; height: 18px; }
+
+  /* ═══════════════════════════════════════
+     WHY NOVA LUX SECTION
+  ═══════════════════════════════════════ */
+  #why { background: var(--navy-deep); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .why-card {
+    padding: 32px 28px; border-radius: var(--radius);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.12);
+    transition: var(--transition);
+  }
+  .why-card:hover {
+    background: rgba(201,168,76,0.06);
+    border-color: rgba(201,168,76,0.28);
+    transform: translateY(-4px);
+  }
+  .why-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .why-icon svg { width: 22px; height: 22px; color: var(--gold); }
+  .why-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600;
+    color: var(--gold-light); margin-bottom: 10px;
+  }
+  .why-desc { font-size: 14px; color: rgba(232,213,163,0.55); line-height: 1.7; }
+  .why-section-title { color: var(--white) !important; }
+  .why-eyebrow { color: var(--gold) !important; }
+
+  /* ═══════════════════════════════════════
+     FEATURED AGENTS
+  ═══════════════════════════════════════ */
+  #agents { background: var(--cream); }
+  .agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .agent-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 28px 22px; text-align: center;
+    border: 1px solid rgba(11,24,50,0.06);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+  }
+  .agent-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .agent-card img {
+    width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--gold-light); margin-bottom: 14px;
+  }
+  .agent-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--navy); font-weight: 700; margin-bottom: 4px; }
+  .agent-card .role { font-size: 12px; color: var(--text-muted); letter-spacing: 0.06em; font-weight: 500; }
+  .agent-card .listings { font-size: 13px; color: var(--text-soft); margin-top: 10px; }
+  .agent-card .listings strong { color: var(--gold-dim); font-family: 'Cormorant Garamond', serif; font-size: 18px; }
+
+  /* ═══════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════ */
+  footer {
+    background: var(--navy-deep);
+    border-top: 1px solid var(--border);
+    padding: 60px 0 30px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand p {
+    font-size: 14px; color: rgba(232,213,163,0.45); line-height: 1.75; margin-top: 16px; max-width: 280px;
+  }
+  .footer-col h4 {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em;
+    color: rgba(201,168,76,0.8); margin-bottom: 18px;
+  }
+  .footer-col a {
+    display: block; color: rgba(232,213,163,0.45); font-size: 14px; text-decoration: none;
+    margin-bottom: 10px; transition: var(--transition);
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.08); padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; color: rgba(232,213,163,0.3);
+  }
+
+  /* ═══════════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════════ */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 28px; }
+    .search-container { flex-direction: column; padding: 16px; gap: 8px; }
+    .search-field { border-right: none; border-bottom: 1px solid rgba(11,24,50,0.08); padding: 8px 0; }
+    .search-field:last-of-type { border-bottom: none; }
+    .search-btn { width: 100%; justify-content: center; }
+    .modal-specs { grid-template-columns: repeat(2, 1fr); }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .modal-top { flex-direction: column; gap: 8px; }
+    .modal-price-block { text-align: left; }
+  }
+  @media (max-width: 600px) {
+    .prop-grid { grid-template-columns: 1fr; padding: 24px 16px; }
+    .modal-content { padding: 20px; }
+    .modal-actions { flex-wrap: wrap; }
+    .btn-primary, .btn-secondary { flex: 1; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .hero-stats { flex-wrap: wrap; gap: 20px 32px; }
+  }
+
+  /* ─── Toast ─── */
+  #toast {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+    background: var(--navy); color: var(--gold-light);
+    padding: 12px 24px; border-radius: 100px;
+    border: 1px solid var(--border);
+    font-size: 13.5px; font-weight: 500;
+    opacity: 0; pointer-events: none; z-index: 3000;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+  }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="data:image/jpeg;base64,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" alt="Nova Lux Realty" />
+      <div class="nav-logo-text">
+        <span>NOVA LUX</span>
+        <span>REALTY</span>
+      </div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#properties">Browse</a>
+      <a href="#why">Why Us</a>
+      <a href="#agents">Agents</a>
+      <a href="#">Projects</a>
+      <a href="#">Blog</a>
+      <a href="#" class="nav-cta">List Property</a>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">India's Premier Luxury Real Estate</div>
+    <h1 class="hero-title">Find Your <em>Exceptional</em><br/>Home</h1>
+    <p class="hero-subtitle">Curated luxury residences, villas, and commercial spaces across India's most coveted addresses.</p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">2,400+</span>
+        <span class="stat-label">Premium Listings</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">₹8,200Cr</span>
+        <span class="stat-label">Properties Sold</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">18</span>
+        <span class="stat-label">Cities Covered</span>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-container" id="heroSearch">
+      <div class="search-field">
+        <label>Location</label>
+        <input type="text" placeholder="City, area, or PIN code…" id="searchLocation" />
+      </div>
+      <div class="search-field">
+        <label>Property Type</label>
+        <select id="searchType">
+          <option value="">All Types</option>
+          <option value="villa">Villa</option>
+          <option value="apartment">Apartment</option>
+          <option value="penthouse">Penthouse</option>
+          <option value="bungalow">Bungalow</option>
+          <option value="commercial">Commercial</option>
+          <option value="plot">Plot</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>Budget</label>
+        <select id="searchBudget">
+          <option value="">Any Budget</option>
+          <option value="1">Under ₹50L</option>
+          <option value="2">₹50L – ₹1Cr</option>
+          <option value="3">₹1Cr – ₹3Cr</option>
+          <option value="4">₹3Cr – ₹10Cr</option>
+          <option value="5">Above ₹10Cr</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="doSearch()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FILTER BAR ══════════════ -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="filter-pill active" data-filter="all" onclick="setFilter('all', this)">
+      All Properties
+    </button>
+    <button class="filter-pill" data-filter="sale" onclick="setFilter('sale', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      For Sale
+    </button>
+    <button class="filter-pill" data-filter="rent" onclick="setFilter('rent', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+      For Rent
+    </button>
+    <button class="filter-pill" data-filter="villa" onclick="setFilter('villa', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22L12 2l10 20"/><path d="M7 22V12h10v10"/></svg>
+      Villas
+    </button>
+    <button class="filter-pill" data-filter="apartment" onclick="setFilter('apartment', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22V12h6v10"/><path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01"/></svg>
+      Apartments
+    </button>
+    <button class="filter-pill" data-filter="penthouse" onclick="setFilter('penthouse', this)">Penthouse</button>
+    <button class="filter-pill" data-filter="bungalow" onclick="setFilter('bungalow', this)">Bungalow</button>
+    <button class="filter-pill" data-filter="commercial" onclick="setFilter('commercial', this)">Commercial</button>
+
+    <div class="filter-select-group">
+      <span class="results-count" id="resultsCount"><strong>24</strong> properties</span>
+      <select class="filter-select" id="sortSelect" onchange="doSort(this.value)">
+        <option value="default">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="newest">Newest First</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PROPERTY GRID ══════════════ -->
+<section id="properties">
+  <div class="prop-grid" id="propGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- ══════════════ WHY NOVA LUX ══════════════ -->
+<section class="section" id="why" style="background:var(--navy-deep)">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow why-eyebrow">Our Promise</div>
+      <h2 class="section-title why-section-title">Why Choose Nova Lux</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="why-title">Verified Listings</div>
+        <p class="why-desc">Every property is personally verified by our team. Zero fraud, complete transparency.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="why-title">360° Virtual Tours</div>
+        <p class="why-desc">Immersive virtual walkthroughs so you can explore every corner from your screen.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="why-title">Expert Advisors</div>
+        <p class="why-desc">Dedicated luxury property advisors with decades of experience guiding every deal.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="why-title">Market Intelligence</div>
+        <p class="why-desc">Real-time pricing data and neighbourhood reports to help you invest wisely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ AGENTS ══════════════ -->
+<section class="section" id="agents">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">Our Team</div>
+      <h2 class="section-title">Meet the Advisors</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="agents-grid">
+      <div class="agent-card">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya Sharma" />
+        <h3>Priya Sharma</h3>
+        <div class="role">SENIOR ADVISOR · MUMBAI</div>
+        <div class="listings"><strong>42</strong> active listings</div>
+      </div>
+      <div class="agent-card">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Arjun Mehta" />
+        <h3>Arjun Mehta</h3>
+        <div class="role">LUXURY CONSULTANT · DELHI</div>
+        <div class="listings"><strong>38</strong> active listings</div>
+      </div>
+      <div class="agent-card">
+        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Kavita Nair" />
+        <h3>Kavita Nair</h3>
+        <div class="role">PROPERTY SPECIALIST · GOA</div>
+        <div class="listings"><strong>27</strong> active listings</div>
+      </div>
+      <div class="agent-card">
+        <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Rahul Joshi" />
+        <h3>Rahul Joshi</h3>
+        <div class="role">INVESTMENT ADVISOR · PUNE</div>
+        <div class="listings"><strong>51</strong> active listings</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0">
+          <img src="data:image/jpeg;base64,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" alt="Nova Lux" style="height:42px;width:42px;border-radius:6px;" />
+          <div class="nav-logo-text">
+            <span>NOVA LUX</span>
+            <span>REALTY</span>
+          </div>
+        </div>
+        <p>Redefining the way India experiences luxury real estate. Your exceptional home awaits.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Properties</h4>
+        <a href="#">Villas</a>
+        <a href="#">Penthouses</a>
+        <a href="#">Apartments</a>
+        <a href="#">Bungalows</a>
+        <a href="#">Commercial</a>
+      </div>
+      <div class="footer-col">
+        <h4>Cities</h4>
+        <a href="#">Mumbai</a>
+        <a href="#">Delhi NCR</a>
+        <a href="#">Bengaluru</a>
+        <a href="#">Goa</a>
+        <a href="#">Hyderabad</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Nova Lux Realty. All rights reserved.</span>
+      <span>Crafted with excellence in India</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════ MODAL ══════════════ -->
+<div id="modal-overlay" onclick="closeModalOnOverlay(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-gallery" id="modalGallery">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-badge-row" id="modalBadgeRow"></div>
+      <div class="modal-gallery-nav" id="galleryNav"></div>
+    </div>
+    <div class="modal-content">
+      <div class="modal-top">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-price-block">
+          <div class="modal-price" id="modalPrice"></div>
+          <div class="modal-price-label" id="modalPriceLabel"></div>
+        </div>
+      </div>
+      <div class="modal-location" id="modalLocation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="modalLocationText"></span>
+      </div>
+      <div class="modal-specs" id="modalSpecs"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-features" id="modalFeatures">
+        <h4>Property Features</h4>
+        <div class="features-grid" id="featuresGrid"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="showToast('Our advisor will contact you shortly!')">Schedule a Visit</button>
+        <button class="btn-secondary" onclick="showToast('Brochure downloading…')">Download Brochure</button>
+        <button class="btn-icon" title="Share" onclick="showToast('Link copied to clipboard!')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════
+   DATA
+═══════════════════════════════════════ */
+const properties = [
+  {
+    id: 1, title: "Oberoi Sky Estate Penthouse", type: "penthouse", status: "sale",
+    price: "₹18.5 Cr", priceRaw: 18500000, priceLabel: "Asking Price",
+    location: "Worli Sea Face, Mumbai", badge: "sale",
+    beds: 5, baths: 6, area: "7,200", parking: 4,
+    desc: "An ultra-luxury sky penthouse perched atop one of Mumbai's most iconic towers, offering panoramic Arabian Sea views and a private infinity pool. Curated interiors by a renowned design firm with bespoke Italian marble flooring throughout.",
+    img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80",
+    agent: { name: "Priya Sharma", avatar: "https://randomuser.me/api/portraits/women/44.jpg" },
+    features: ["Private Infinity Pool", "Home Theatre", "Smart Home System", "Wine Cellar", "Staff Quarters", "Sea View Terrace", "Italian Marble Floors", "Private Elevator", "EV Charging"],
+    isNew: false
+  },
+  {
+    id: 2, title: "Lutyens' Bungalow Estate", type: "bungalow", status: "sale",
+    price: "₹42 Cr", priceRaw: 42000000, priceLabel: "Asking Price",
+    location: "Lutyens' Delhi, New Delhi", badge: "sale",
+    beds: 7, baths: 8, area: "12,400", parking: 8,
+    desc: "A heritage bungalow in the most prestigious address in India. Set amidst 2 acres of manicured gardens, this heritage property blends colonial architecture with contemporary interiors. A rare offering that comes to market once in a generation.",
+    img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80",
+    agent: { name: "Arjun Mehta", avatar: "https://randomuser.me/api/portraits/men/32.jpg" },
+    features: ["2-Acre Garden", "Colonial Architecture", "Staff Annexe", "Basement Garage", "Heritage Ceilings", "Swimming Pool", "Tennis Court", "Library", "Generator Backup"],
+    isNew: false
+  },
+  {
+    id: 3, title: "Candolim Beachfront Villa", type: "villa", status: "sale",
+    price: "₹8.2 Cr", priceRaw: 8200000, priceLabel: "Asking Price",
+    location: "Candolim Beach, Goa", badge: "sale",
+    beds: 4, baths: 5, area: "4,800", parking: 3,
+    desc: "A stunning Portuguese-inspired villa just 80 metres from the golden sands of Candolim Beach. Features an outdoor lap pool, tropical gardens, and a private guest cottage. Ideal as a luxury home or premium rental investment.",
+    img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80",
+    agent: { name: "Kavita Nair", avatar: "https://randomuser.me/api/portraits/women/68.jpg" },
+    features: ["Beachfront Access", "Outdoor Lap Pool", "Guest Cottage", "Tropical Garden", "Open-plan Kitchen", "Sea Breeze Verandah", "Solar Power", "CCTV Security", "Rental Income Ready"],
+    isNew: true
+  },
+  {
+    id: 4, title: "Koramangala Sky Residence", type: "apartment", status: "rent",
+    price: "₹3.8L /mo", priceRaw: 380000, priceLabel: "Monthly Rent",
+    location: "Koramangala 5th Block, Bengaluru", badge: "rent",
+    beds: 4, baths: 4, area: "3,600", parking: 2,
+    desc: "A meticulously designed high-floor apartment in Bengaluru's most vibrant neighbourhood. Double-height living spaces, a wrap-around terrace with city views, and a fully fitted European kitchen. Available furnished.",
+    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
+    agent: { name: "Rahul Joshi", avatar: "https://randomuser.me/api/portraits/men/54.jpg" },
+    features: ["Wrap-around Terrace", "Modular Kitchen", "Double-height Living", "Club Access", "Concierge Service", "Furnished", "Gym & Spa", "Children's Play Area", "24hr Security"],
+    isNew: true
+  },
+  {
+    id: 5, title: "Banjara Hills Grand Villa", type: "villa", status: "sale",
+    price: "₹15.5 Cr", priceRaw: 15500000, priceLabel: "Asking Price",
+    location: "Banjara Hills, Hyderabad", badge: "sale",
+    beds: 6, baths: 7, area: "9,200", parking: 6,
+    desc: "A palatial hillside villa commanding breathtaking views of Hyderabad's skyline. Designed by award-winning architects, this residence features soaring double-height volumes, a 40-ft temperature-controlled pool, and a private entertainment wing.",
+    img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80",
+    agent: { name: "Arjun Mehta", avatar: "https://randomuser.me/api/portraits/men/32.jpg" },
+    features: ["40-ft Infinity Pool", "Entertainment Wing", "Home Gym", "Meditation Garden", "Smart Automation", "Panoramic Views", "Italian Kitchen", "Guest Suite", "Helipad Ready"],
+    isNew: false
+  },
+  {
+    id: 6, title: "Breach Candy Heritage Apartment", type: "apartment", status: "sale",
+    price: "₹9.8 Cr", priceRaw: 9800000, priceLabel: "Asking Price",
+    location: "Breach Candy, Mumbai", badge: "sale",
+    beds: 3, baths: 4, area: "3,100", parking: 2,
+    desc: "A rare south Mumbai apartment in a storied pre-war building, lovingly restored to its original splendour. Soaring 14-foot ceilings, original Cuddapah stone floors, and unobstructed partial sea views from every room.",
+    img: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80",
+    agent: { name: "Priya Sharma", avatar: "https://randomuser.me/api/portraits/women/44.jpg" },
+    features: ["14-ft Heritage Ceilings", "Original Stone Floors", "Sea View", "Renovated Fully", "Sea-facing Balcony", "Staff Room", "Locker Room", "Building Gym", "Rare South Mumbai"],
+    isNew: false
+  },
+  {
+    id: 7, title: "Jubilee Hills Luxury Penthouse", type: "penthouse", status: "rent",
+    price: "₹2.4L /mo", priceRaw: 240000, priceLabel: "Monthly Rent",
+    location: "Jubilee Hills, Hyderabad", badge: "rent",
+    beds: 4, baths: 5, area: "5,200", parking: 3,
+    desc: "A sky-home penthouse spanning two floors in Hyderabad's most elite residential enclave. A private rooftop terrace with a plunge pool, panoramic city views, and interiors by a celebrated Mumbai-based studio.",
+    img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
+    agent: { name: "Rahul Joshi", avatar: "https://randomuser.me/api/portraits/men/54.jpg" },
+    features: ["Rooftop Plunge Pool", "Duplex Layout", "City Views", "Designer Interiors", "Private Terrace", "2 Car Parks", "Smart Lighting", "Concierge", "Furnished Option"],
+    isNew: true
+  },
+  {
+    id: 8, title: "Calangute Luxury Sea Cottage", type: "villa", status: "rent",
+    price: "₹1.8L /mo", priceRaw: 180000, priceLabel: "Monthly Rent",
+    location: "Calangute, North Goa", badge: "rent",
+    beds: 3, baths: 3, area: "2,800", parking: 2,
+    desc: "A charming Portuguese cottage reborn as a designer retreat. Set in 0.4 acres of tropical gardens just 200m from the beach. Private pool, outdoor shower, and a curated bohemian aesthetic throughout.",
+    img: "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=800&q=80",
+    agent: { name: "Kavita Nair", avatar: "https://randomuser.me/api/portraits/women/68.jpg" },
+    features: ["Private Pool", "Tropical Garden", "Outdoor Shower", "Near Beach", "Designer Furnished", "Chef's Kitchen", "Yoga Deck", "BBQ Area", "High-speed WiFi"],
+    isNew: false
+  },
+  {
+    id: 9, title: "DLF Cyber City Office Tower", type: "commercial", status: "sale",
+    price: "₹32 Cr", priceRaw: 32000000, priceLabel: "Asking Price",
+    location: "DLF Cyber City, Gurgaon", badge: "sale",
+    beds: "—", baths: "—", area: "18,600", parking: 20,
+    desc: "A full floor commercial space in DLF's signature Grade-A tech tower. LEED Platinum certified building with raised flooring, 10-ft clear height, panoramic city views, and 100% power backup. Ideal for an MNC headquarters.",
+    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80",
+    agent: { name: "Arjun Mehta", avatar: "https://randomuser.me/api/portraits/men/32.jpg" },
+    features: ["LEED Platinum", "Raised Flooring", "10-ft Clear Height", "Full Floor Plate", "Fibre Connectivity", "Power Backup", "Visitor Parking", "Cafeteria", "Server Room Ready"],
+    isNew: false
+  }
+];
+
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let activeFilter = "all";
+let activeSort   = "default";
+let activeSearch = "";
+let currentModal = null;
+
+/* ═══════════════════════════════════════
+   RENDER
+═══════════════════════════════════════ */
+function badgeClass(b) { return b === "sale" ? "badge-sale" : b === "rent" ? "badge-rent" : "badge-new"; }
+function badgeLabel(b) { return b === "sale" ? "For Sale" : b === "rent" ? "For Rent" : "New"; }
+
+function cardHTML(p) {
+  return `
+  <div class="prop-card" onclick="openModal(${p.id})">
+    <div class="card-img-wrap">
+      <img src="${p.img}" alt="${p.title}" loading="lazy" />
+      <span class="card-badge ${badgeClass(p.badge)}">${badgeLabel(p.badge)}</span>
+      ${p.isNew ? `<span class="card-badge badge-new" style="left:auto;right:14px;top:50px">New</span>` : ""}
+      <button class="card-wishlist" onclick="toggleWish(event, this)" title="Save">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="card-price">${p.price} <span>${p.priceLabel}</span></div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        ${p.location}
+      </div>
+      <div class="card-divider"></div>
+      <div class="card-specs">
+        ${p.beds !== "—" ? `<div class="spec-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2H5a2 2 0 01-2-2v-3h18v3z"/></svg>${p.beds} Beds</div>` : ""}
+        ${p.baths !== "—" ? `<div class="spec-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6L9 3.5a.5.5 0 01.5-.5h.5a1 1 0 011 1V6"/><path d="M3 11h18v2a9 9 0 01-18 0v-2z"/></svg>${p.baths} Baths</div>` : ""}
+        <div class="spec-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>${p.area} sq.ft</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="agent-info">
+        <img class="agent-avatar" src="${p.agent.avatar}" alt="${p.agent.name}" />
+        <span class="agent-name">${p.agent.name}</span>
+      </div>
+      <span class="card-type-tag">${p.type.charAt(0).toUpperCase()+p.type.slice(1)}</span>
+    </div>
+  </div>`;
+}
+
+function renderGrid() {
+  const grid = document.getElementById("propGrid");
+  let list = [...properties];
+
+  // Filter by type/status
+  if (activeFilter !== "all") {
+    list = list.filter(p => p.type === activeFilter || p.status === activeFilter);
+  }
+
+  // Search
+  if (activeSearch) {
+    const s = activeSearch.toLowerCase();
+    list = list.filter(p => p.title.toLowerCase().includes(s) || p.location.toLowerCase().includes(s) || p.type.toLowerCase().includes(s));
+  }
+
+  // Sort
+  if (activeSort === "price-asc") list.sort((a,b) => a.priceRaw - b.priceRaw);
+  else if (activeSort === "price-desc") list.sort((a,b) => b.priceRaw - a.priceRaw);
+  else if (activeSort === "newest") list.sort((a,b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+
+  document.getElementById("resultsCount").innerHTML = `<strong>${list.length}</strong> propert${list.length === 1 ? "y" : "ies"}`;
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="no-results">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <h3>No properties found</h3>
+      <p>Try adjusting your filters or search terms.</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = list.map(cardHTML).join("");
+}
+
+/* ═══════════════════════════════════════
+   FILTER
+═══════════════════════════════════════ */
+function setFilter(f, el) {
+  activeFilter = f;
+  document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+  el.classList.add("active");
+  renderGrid();
+}
+function doSort(val) { activeSort = val; renderGrid(); }
+function doSearch() {
+  const loc = document.getElementById("searchLocation").value;
+  const type = document.getElementById("searchType").value;
+  activeSearch = loc || type;
+  if (type) { activeFilter = type; document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active")); }
+  renderGrid();
+  document.getElementById("properties").scrollIntoView({ behavior: "smooth" });
+}
+
+/* ═══════════════════════════════════════
+   WISHLIST
+═══════════════════════════════════════ */
+function toggleWish(e, btn) {
+  e.stopPropagation();
+  btn.classList.toggle("liked");
+  showToast(btn.classList.contains("liked") ? "Added to your saved properties ♡" : "Removed from saved");
+}
+
+/* ═══════════════════════════════════════
+   MODAL
+═══════════════════════════════════════ */
+const extraImgs = [
+  "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80",
+  "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800&q=80",
+  "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80"
+];
+let galIdx = 0;
+let galImgs = [];
+
+function openModal(id) {
+  const p = properties.find(x => x.id === id);
+  if (!p) return;
+  currentModal = p;
+
+  galImgs = [p.img, ...extraImgs.slice(0,2)];
+  galIdx = 0;
+  updateGallery();
+
+  // Gallery dots
+  const nav = document.getElementById("galleryNav");
+  nav.innerHTML = galImgs.map((_,i) => `<button class="gal-dot ${i===0?'active':''}" onclick="goGal(${i})"></button>`).join("");
+
+  document.getElementById("modalTitle").textContent = p.title;
+  document.getElementById("modalPrice").textContent = p.price;
+  document.getElementById("modalPriceLabel").textContent = p.priceLabel;
+  document.getElementById("modalLocationText").textContent = p.location;
+  document.getElementById("modalDesc").textContent = p.desc;
+
+  // Badge
+  document.getElementById("modalBadgeRow").innerHTML =
+    `<span class="card-badge ${badgeClass(p.badge)}">${badgeLabel(p.badge)}</span>` +
+    (p.isNew ? `<span class="card-badge badge-new">New Listing</span>` : "");
+
+  // Specs
+  const specsData = [
+    { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2H5a2 2 0 01-2-2v-3h18v3z"/></svg>`, val: p.beds, label: "Bedrooms" },
+    { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6L9 3.5a.5.5 0 01.5-.5h.5a1 1 0 011 1V6"/><path d="M3 11h18v2a9 9 0 01-18 0v-2z"/></svg>`, val: p.baths, label: "Bathrooms" },
+    { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`, val: p.area, label: "sq.ft Area" },
+    { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>`, val: p.parking, label: "Parking" }
+  ];
+  document.getElementById("modalSpecs").innerHTML = specsData.map(s =>
+    `<div class="modal-spec">${s.icon}<strong>${s.val}</strong><small>${s.label}</small></div>`
+  ).join("");
+
+  // Features
+  document.getElementById("featuresGrid").innerHTML = p.features.map(f => `<div class="feature-item">${f}</div>`).join("");
+
+  document.getElementById("modal-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function updateGallery() {
+  document.getElementById("modalImg").src = galImgs[galIdx];
+  document.querySelectorAll(".gal-dot").forEach((d,i) => d.classList.toggle("active", i === galIdx));
+}
+function goGal(i) { galIdx = i; updateGallery(); }
+
+function closeModal() {
+  document.getElementById("modal-overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function closeModalOnOverlay(e) { if (e.target === document.getElementById("modal-overlay")) closeModal(); }
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+}
+
+/* ═══════════════════════════════════════
+   NAV SCROLL & MOBILE
+═══════════════════════════════════════ */
+function toggleNav() {
+  const links = document.getElementById("navLinks");
+  if (links.style.display === "flex") {
+    links.style.display = "none";
+  } else {
+    links.style.cssText = "display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(7,16,31,0.98);padding:20px 32px;gap:18px;border-bottom:1px solid rgba(201,168,76,0.15);";
+  }
+}
+
+window.addEventListener("scroll", () => {
+  const nav = document.getElementById("navbar");
+  if (window.scrollY > 60) nav.style.background = "rgba(7,16,31,0.98)";
+  else nav.style.background = "rgba(7,16,31,0.96)";
+});
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+renderGrid();
+</script>
+</body>
+</html>
